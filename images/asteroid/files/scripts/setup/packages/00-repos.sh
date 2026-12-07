@@ -43,6 +43,7 @@ fi
 # home_Alxhr0 (my own repo)
 if ! grep -q '^\[home_Alxhr0_Arch\]' /etc/pacman.conf; then
     printf '\n[home_Alxhr0_Arch]\nServer = https://download.opensuse.org/repositories/home:/Alxhr0/Arch/x86_64\n' >> /etc/pacman.conf
+    printf 'SigLevel = Never\n' >> /etc/pacman.conf
 fi
 key=$(curl -fsSL "https://download.opensuse.org/repositories/home:Alxhr0/Arch/$(uname -m)/home_Alxhr0_Arch.key")
 fingerprint="CF092EA23E35D9860BE17D62855052F456F587CF"
